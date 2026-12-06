@@ -45,6 +45,9 @@ if (line.length < 1 || line.length > 199) {
 if (line.trim().length === 0) {
   throw new Error("entry line must not be only whitespace");
 }
+if (line !== line.trim()) {
+  throw new Error("entry line must not start or end with a space");
+}
 if (line.length !== EXPECTED_CHARS) {
   throw new Error(`expected ${EXPECTED_CHARS} chars, got ${line.length}`);
 }
