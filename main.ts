@@ -32,7 +32,13 @@ writeFileSync(outPath, LINE + "\n", "utf-8");
 // Verify by read-back.
 const bytes = readFileSync(outPath);
 const text = bytes.toString("utf-8");
-const line = text.endsWith("\n") ? text.slice(0, -1) : text;
+if (text.includes("\n", text.indexOf("\n") + 1) || !text.endsWith("\n")) {
+  throw new Error("entry.txt must hold exactly one line plus one newline");
+}
+const line = text.slice(0, -1);
+if (line.includes("\n") || line.includes("\r")) {
+  throw new Error("entry line must be a single line");
+}
 if (line.length < 1 || line.length > 199) {
   throw new Error(`entry line must be 1-199 chars, got ${line.length}`);
 }
